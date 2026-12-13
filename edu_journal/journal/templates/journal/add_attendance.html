@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Добавить посещаемость{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Добавить отметку посещаемости</h1>
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div class="mb-3 {% if field.errors %}has-error{% endif %}">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.help_text %}
+                <small class="help">{{ field.help_text }}</small>
+            {% endif %}
+            {% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {% for error in form.non_field_errors %}
+        <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
+
+    <button class="btn btn-primary" type="submit">Добавить</button>
+</form>
+{% endblock %}

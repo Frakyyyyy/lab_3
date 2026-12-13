@@ -1,0 +1,2 @@
+Django>=5.2,<6.2
+django-simple-history>=3.13,<4.0
